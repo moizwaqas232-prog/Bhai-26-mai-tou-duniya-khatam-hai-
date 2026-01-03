@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>😈 Prank Time</title>
+
+<style>
+/* ===== BASIC RESET ===== */
+body{
+    margin:0;
+    padding:0;
+    font-family: 'Segoe UI', Arial;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color:white;
+    text-align:center;
+}
+
+/* ===== COMMON CENTER ===== */
+.center{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+/* ===== BUTTON ===== */
+button{
+    margin-top:25px;
+    padding:15px 35px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(45deg,#ff416c,#ff4b2b);
+    color:white;
+    cursor:pointer;
+    box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+button:hover{
+    transform:scale(1.05);
+}
+
+/* ===== MEME BOX ===== */
+.meme{
+    font-size:70px;
+    margin-bottom:20px;
+}
+
+/* ===== HIDDEN ===== */
+.hidden{
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== PAGE 1 ===== -->
+<div id="page1" class="center">
+    <div class="meme">😎</div>
+    <h1>Kya haal hain bhai?</h1>
+    <p>Important cheez hai 👀<br>Strong dil walay hi open karein 😈</p>
+    <button onclick="startPrank()">Himmat hai tou mujhe open kr</button>
+</div>
+
+<!-- ===== PAGE 2 ===== -->
+<div id="page2" class="center hidden">
+    <div class="meme">🧠</div>
+    <h1>System Checking...</h1>
+    <h2 id="count">3</h2>
+    <p>Data analyse ho raha hai 😬</p>
+</div>
+
+<!-- ===== PAGE 3 ===== -->
+<div id="page3" class="center hidden">
+    <div class="meme">😂😂😂</div>
+    <h1>SUNDAY MUBARAK 🎉</h1>
+    <p>Prank ho gaya bhai 🤡<br>Smile please 😜</p>
+    <div class="meme">🤣🔥</div>
+</div>
+
+<script>
+function startPrank(){
+    // Page 1 hide
+    document.getElementById("page1").classList.add("hidden");
+
+    // Page 2 show
+    document.getElementById("page2").classList.remove("hidden");
+
+    let c = 3;
+    let timer = setInterval(function(){
+        c--;
+        document.getElementById("count").innerText = c;
+
+        if(c === 0){
+            clearInterval(timer);
+
+            // Page 2 hide
+            document.getElementById("page2").classList.add("hidden");
+
+            // Page 3 show
+            document.getElementById("page3").classList.remove("hidden");
+        }
+    },1000);
+}
+</script>
+
+</body>
+</html>
